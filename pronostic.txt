@@ -1,25 +1,25 @@
 ==========================================================
- SALIGARDA - pronostic per a la nit del 05/12/2026
- emes el 2026-12-04 23:12 UTC
+ SALIGARDA - pronostic per a la nit del 06/12/2026
+ emes el 2026-12-05 16:27 UTC
 ==========================================================
 
-  Probabilitat d'episodi .......  93 %   (confianca alta)
-  NIT (21-6 hora local) ........ 14.5 km/h
+  Probabilitat d'episodi .......  73 %   (confianca mitjana)
+  NIT (21-6 hora local) ........  9.6 km/h
   MATI (6-11 hora local):
-    probabilitat (>= 14 km/h) .  65 %
-    intensitat esperada ....... 18.7 km/h
-    tram 6-9 h ................ 17.4 km/h
-    escala .................... >=8 97% | >=11 85% | >=14 65%
-  Intensitat esperada .......... 14.4 km/h  -> notable
-  Sensacio de fred minima ......  3.0 C
+    probabilitat (>= 14 km/h) .  36 %
+    intensitat esperada ....... 12.1 km/h
+    tram 6-9 h ................ 11.9 km/h
+    escala .................... >=8 81% | >=11 45% | >=14 35%
+  Intensitat esperada .......... 10.6 km/h  -> moderada
+  Sensacio de fred minima ......  5.9 C
 
   Condicions previstes (00-10 UTC):
-    nuvolositat total ..........  41 %
-    nuvolositat baixa ..........   0 %
-    pressio .................... 1031.4 hPa
-    tendencia 24 h .............  -2.7 hPa
-    gradient nord-sud ..........  +2.1 hPa
-    temperatura del model ......  6.0 C
+    nuvolositat total ..........  83 %
+    nuvolositat baixa ..........  48 %
+    pressio .................... 1030.1 hPa
+    tendencia 24 h .............  -0.3 hPa
+    gradient nord-sud ..........  +5.2 hPa
+    temperatura del model ......  8.8 C
 
   [model entrenat el 2026-10-16 amb 3855 nits; en validacio any a any:
    intensitat R2 = 0.58, ocurrencia AUC = 0.87, sensacio RMSE = 1.4 C]
