@@ -29,7 +29,7 @@ ruta <- grep("--file=", commandArgs(FALSE), value = TRUE)
 if (length(ruta)) setwd(dirname(normalizePath(sub("--file=", "", ruta[1]))))
 
 FITXER <- "Dades_meteorol_giques_de_la_XEMA.csv"
-VARS <- c("32" = "T", "30" = "vv10", "31" = "dv10")
+VARS <- c("32" = "T", "33" = "HR", "30" = "vv10", "31" = "dv10")
 
 cat("llegint", FITXER, "...\n")
 x <- fread(FITXER, select = c("CODI_ESTACIO", "CODI_VARIABLE", "DATA_LECTURA",
@@ -59,8 +59,16 @@ w[, d_loc := as.IDate(format(datetime, tz = "Europe/Madrid", format = "%Y-%m-%d"
 w[, nit := d_loc + fifelse(h_loc >= 21, 1L, 0L)]
 
 nit_vx <- w[CODI_ESTACIO == "VX" & (h_loc >= 21 | h_loc < 6),
-            .(t_taga = mean(T, na.rm = TRUE), n_vx = sum(!is.na(T))),
+            .(t_taga = mean(T, na.rm = TRUE), hr_taga = mean(HR, na.rm = TRUE),
+              n_vx = sum(!is.na(T))),
             by = .(date = nit)][n_vx >= 6][, n_vx := NULL]
+# Finestra del VESPRE (18-21 local), la unica que acaba abans no comenci la
+# nit i, per tant, la unica que algun dia podria servir per pronosticar.
+# S'assigna a la nit que ve tot seguit.
+w[, vespre := d_loc + 1L]
+ves_vx <- w[CODI_ESTACIO == "VX" & h_loc >= 18 & h_loc < 21,
+            .(t_taga_v = mean(T, na.rm = TRUE), hr_taga_v = mean(HR, na.rm = TRUE),
+              n = sum(!is.na(T))), by = .(date = vespre)][n >= 2][, n := NULL]
 nit_x9 <- w[CODI_ESTACIO == "X9" & (h_loc >= 21 | h_loc < 6),
             .(t_marimon = mean(T, na.rm = TRUE),
               vv_marimon = mean(vv10, na.rm = TRUE), n_x9 = sum(!is.na(vv10))),
@@ -73,11 +81,21 @@ g[, h_loc := as.integer(format(datetime, tz = "Europe/Madrid", format = "%H"))]
 g[, d_loc := as.IDate(format(datetime, tz = "Europe/Madrid", format = "%Y-%m-%d"))]
 g[, nit := d_loc + fifelse(h_loc >= 21, 1L, 0L)]
 nit_g <- g[(h_loc >= 21 | h_loc < 6) & !is.na(temp_out),
-           .(t_garriga = mean(temp_out), n_g = .N), by = .(date = nit)][n_g >= 72][, n_g := NULL]
+           .(t_garriga = mean(temp_out), hr_garriga = mean(out_hum, na.rm = TRUE),
+             n_g = .N), by = .(date = nit)][n_g >= 72][, n_g := NULL]
 
-d <- Reduce(function(a, b) merge(a, b, by = "date"), list(nit_g, nit_vx, nit_x9))
+ves_g <- g[h_loc >= 18 & h_loc < 21 & !is.na(temp_out),
+           .(t_garriga_v = mean(temp_out), hr_garriga_v = mean(out_hum, na.rm = TRUE),
+             n = .N), by = .(date = d_loc + 1L)][n >= 24][, n := NULL]
+d <- Reduce(function(a, b) merge(a, b, by = "date"),
+            list(nit_g, nit_vx, nit_x9, ves_vx, ves_g))
 # positiu = el turo es mes CALID que el fons: hi ha inversio
-d[, inversio := t_taga - t_garriga]
+d[, inversio   := t_taga - t_garriga]
+d[, inversio_v := t_taga_v - t_garriga_v]      # la mateixa, al vespre
+# Contrast d'humitat: una nit de boira el fons esta saturat i el turo queda
+# per damunt del mar de nuvols, sec. Positiu = fons mes humit que el turo.
+d[, contrast_hr   := hr_garriga - hr_taga]
+d[, contrast_hr_v := hr_garriga_v - hr_taga_v]
 setorder(d, date)
 fwrite(d, "derived/estacions_veines.csv")
 
