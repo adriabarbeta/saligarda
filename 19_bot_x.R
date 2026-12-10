@@ -82,16 +82,35 @@ if (SIMULAT) {
 # limit eren les 22 UTC, que son les 00 locals, i no servia de res.
 # Es construeix en hora local i es converteix a UTC perque l'horari d'estiu no
 # desplaci el limit mitja any.
-limit <- as.POSIXct(sprintf("%s 21:00:00", format(as.Date(nit) - 1)),
-                    tz = "Europe/Madrid")
-attr(limit, "tzone") <- "UTC" 
+# Dos llindars, perque les dues finestres del post no caduquen alhora: la
+# nit va de les 21 a les 6 locals i el mati de les 6 a les 11. Abans n'hi
+# havia prou que haguessin passat les 21 per no publicar res, i aixo
+# llencava posts perfectament utils: el 30/11/2026 i el 7/12/2026 GitHub va
+# descartar els crons del mati i les passades que van sobreviure van
+# arrencar cap a les 20:20 UTC. A aquella hora nomes havia passat una hora
+# de les nou de la nit i el mati sencer encara era per venir.
+#
+# Passades les 21 locals la nit ja no s'anuncia pero el mati si: es publica
+# sense la linia de la nit, i la capcalera passa sola de "nit i mati" a
+# "mati" perque depen que linia_nit existeixi. Passades les 2 de la
+# matinada no es publica res.
+en_utc <- function(dia, hora) {
+  t <- as.POSIXct(sprintf("%s %s", format(dia), hora), tz = "Europe/Madrid")
+  attr(t, "tzone") <- "UTC"
+  t
+}
+inici_nit  <- en_utc(as.Date(nit) - 1, "21:00:00")
+limit_mati <- en_utc(as.Date(nit),     "02:00:00")
 ara <- Sys.time(); attr(ara, "tzone") <- "UTC"
-if (!NOMES_PROVA && ara > limit) {
-  cat(sprintf("Massa tard: son les %s UTC i la nit del %s ja ha comencat.\n",
+if (!NOMES_PROVA && ara > limit_mati) {
+  cat(sprintf("Massa tard: son les %s UTC i la nit del %s ja es acabant.\n",
               format(ara, "%Y-%m-%d %H:%M"), format(nit)))
   cat("No es publica res.\n")
   quit(save = "no")
 }
+NIT_JA_COMENCADA <- !NOMES_PROVA && ara >= inici_nit
+if (NIT_JA_COMENCADA)
+  cat("La nit ja ha comencat: es publica nomes la part del mati.\n")
 
 # ------------------------------------------------------- ja s'ha publicat?
 # Compte: la variable NO es pot dir 'nit', perque dins del data.table el nom
@@ -147,7 +166,7 @@ adjectiu <- function(u) {
 # Dues finestres: la nit (21-6), quan el drenatge s'engega i va creixent, i el
 # mati (6-11), quan la gent surt. Amb dos numeros al post, "intensitat
 # esperada" ja no deia de que parlava i s'ha hagut d'etiquetar cadascun.
-linia_nit <- if (te(p$u_nit_pred))
+linia_nit <- if (te(p$u_nit_pred) && !NIT_JA_COMENCADA)
   sprintf("Nit (21-6 h): ~%.0f km/h%s", p$u_nit_pred, adjectiu(p$u_nit_pred)) else NULL
 linia_int <- if (te(p$u_mati_pred))
   sprintf("Mat\u00ed (6-11 h): ~%.0f km/h%s", p$u_mati_pred, adjectiu(p$u_mati_pred)) else
