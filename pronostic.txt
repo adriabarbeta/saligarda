@@ -1,9 +1,9 @@
 ==========================================================
  SALIGARDA - pronostic per a la nit del 01/01/2027
- emes el 2026-12-31 20:38 UTC
+ emes el 2026-12-31 21:51 UTC
 ==========================================================
 
-  Probabilitat d'episodi .......  46 %   (confianca baixa)
+  Probabilitat d'episodi .......  45 %   (confianca baixa)
   NIT (21-6 hora local) ........  9.3 km/h
   MATI (6-11 hora local):
     probabilitat (>= 14 km/h) .  25 %
@@ -18,7 +18,7 @@
     nuvolositat baixa ..........   0 %
     pressio .................... 1019.3 hPa
     tendencia 24 h .............  +5.3 hPa
-    gradient nord-sud ..........  -4.9 hPa
+    gradient nord-sud ..........  -5.0 hPa
     temperatura del model ......  3.5 C
 
   [model entrenat el 2026-10-16 amb 3855 nits; en validacio any a any:
