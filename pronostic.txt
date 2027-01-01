@@ -1,25 +1,25 @@
 ==========================================================
  SALIGARDA - pronostic per a la nit del 02/01/2027
- emes el 2027-01-01 18:32 UTC
+ emes el 2027-01-01 20:58 UTC
 ==========================================================
 
-  Probabilitat d'episodi .......  11 %   (confianca alta)
-  NIT (21-6 hora local) ........  1.2 km/h
+  Probabilitat d'episodi .......  12 %   (confianca alta)
+  NIT (21-6 hora local) ........  1.0 km/h
   MATI (6-11 hora local):
-    probabilitat (>= 14 km/h) .   9 %
-    intensitat esperada .......  0.5 km/h
-    tram 6-9 h ................ -1.2 km/h
-    escala .................... >=8 15% | >=11 12% | >=14 11%
-  Intensitat esperada ..........  3.1 km/h  -> practicament nul.la
-  Sensacio de fred minima ......  8.3 C
+    probabilitat (>= 14 km/h) .  14 %
+    intensitat esperada ....... -0.3 km/h
+    tram 6-9 h ................ -1.7 km/h
+    escala .................... >=8 16% | >=11 16% | >=14 15%
+  Intensitat esperada ..........  2.9 km/h  -> practicament nul.la
+  Sensacio de fred minima ......  8.4 C
 
   Condicions previstes (00-10 UTC):
     nuvolositat total .......... 100 %
     nuvolositat baixa ..........   8 %
-    pressio .................... 1005.0 hPa
-    tendencia 24 h ............. -14.7 hPa
-    gradient nord-sud ..........  -5.8 hPa
-    temperatura del model ...... 10.1 C
+    pressio .................... 1005.4 hPa
+    tendencia 24 h ............. -14.5 hPa
+    gradient nord-sud ..........  -7.4 hPa
+    temperatura del model ...... 10.2 C
 
   [model entrenat el 2026-10-16 amb 3855 nits; en validacio any a any:
    intensitat R2 = 0.58, ocurrencia AUC = 0.87, sensacio RMSE = 1.4 C]
