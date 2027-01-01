@@ -1,6 +1,6 @@
 ==========================================================
  SALIGARDA - pronostic per a la nit del 02/01/2027
- emes el 2027-01-01 20:58 UTC
+ emes el 2027-01-01 22:13 UTC
 ==========================================================
 
   Probabilitat d'episodi .......  12 %   (confianca alta)
